@@ -1,0 +1,5 @@
+import { getContent } from '@/lib/site';
+import Intro from '@/components/intro';
+import { Heading, Process, ContactSection } from '@/components/shared';
+export const metadata = { title: 'About our studio' };
+export default async function Page() { const c = await getContent(); return <><Intro tag="About us" title={c.aboutTitle} copy={c.aboutCopy}/><section className="shell section grid lg:grid-cols-2 gap-12 items-center"><div className="photo aspect-[4/5]" style={{ backgroundImage: `url('${c.factoryImage}')` }}/><div><Heading tag="Our approach" title="Beauty with a purpose." copy="We believe a space should feel as good as it looks. Our design philosophy brings together functionality, considered materials and a personal sense of style."/><div className="space-y-6">{['Listen before designing', 'Think through every detail', 'Build around everyday life'].map((s, i) => <div className="border-t border-black/15 pt-4" key={s}><span className="text-gold mr-4">0{i + 1}</span>{s}</div>)}</div></div></section><Process /><ContactSection /></>; }

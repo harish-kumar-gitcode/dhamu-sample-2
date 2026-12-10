@@ -1,0 +1,2 @@
+const config = { reactStrictMode: true, async headers() { return [{ source: '/studio-access/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }, { key: 'Cache-Control', value: 'private, no-store' }, { key: 'Referrer-Policy', value: 'no-referrer' }] }, { source: '/api/studio/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'no-store' }] }]; } };
+export default config;

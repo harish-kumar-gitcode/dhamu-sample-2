@@ -1,0 +1,6 @@
+# Media assets
+- `hero.mp4`: original 8.54-second 3D interior concept film, rendered for this prototype. H.264, 960×540, 24 fps, muted/no audio. This is not a filmed client delivery or a photograph of a completed Dhamu project.
+- `living.webp`, `kitchen.webp`, `bedroom.webp`: original concept render stills and offline fallbacks. Photography on cards and the catalog uses illustrative remote Unsplash images if available.
+- Replace `hero.mp4` with an approved real project delivery video (H.264 MP4, 15–25 s, preferably 1280×720 or 1920×1080, silent, fast-start). Change the hero media label and poster in Owner > Website content > Hero. You can also provide a public CDN HTTPS URL for the film and poster.
+- For a stock interior footage alternative, manually download the Pexels clip from https://www.pexels.com/video/video-of-a-home-interior-design-9583754/ (Taryn Elliott), or https://www.pexels.com/video/kitchen-area-and-living-room-interior-7314522/ (Yan Krukau); check the license and identify the footage as illustrative. The external clip was not downloadable in this environment and is not bundled.
+- Use approved photos and videos before launch. Google Drive should store originals, while a public media CDN or object storage should serve web-optimised versions.

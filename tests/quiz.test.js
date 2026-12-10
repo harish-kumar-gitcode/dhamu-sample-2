@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {initialBrief,stepValid,selectHome,selectRooms,totalSteps} from '../lib/quiz.js';
+test('BHK selection carries a matching package',()=>{assert.equal(selectHome(initialBrief,'2 BHK',['1 BHK','2 BHK']).package,'2 BHK');assert.equal(selectHome(initialBrief,'Villa / other',['1 BHK']).package,'Custom scope')});
+test('scope options support multiple rooms and clear full-home selection',()=>{let d=selectRooms(initialBrief,'Complete home');d=selectRooms(d,'Wardrobes');d=selectRooms(d,'Modular kitchen');assert.deepEqual(d.rooms,['Wardrobes','Modular kitchen']);assert.equal(d.service,'Wardrobes, Modular kitchen');assert.deepEqual(selectRooms(d,'Complete home').rooms,['Complete home']);});
+test('all eight steps have required validation and contact consent',()=>{const d={...initialBrief,property:'2 BHK',rooms:['Complete home'],style:'Quiet luxury',budget:'₹3–5 lakh',propertyStage:'Ready to move',timeline:'Flexible',location:'Sarjapur',name:'Test user',phone:'9876543210',consent:true};assert.equal(totalSteps,8);for(let i=0;i<totalSteps;i++)assert.ok(stepValid(i,d));assert.equal(stepValid(0,initialBrief),false);assert.equal(stepValid(7,{...d,phone:'123'}),false);assert.equal(stepValid(7,{...d,consent:false}),false);assert.equal(stepValid(7,{...d,email:'invalid'}),false)});

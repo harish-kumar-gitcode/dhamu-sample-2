@@ -1,0 +1,18 @@
+'use client';
+import Link from 'next/link';
+import {useEffect,useRef,useState} from 'react';
+import {ArrowUpRight,ChevronDown,Menu,X,Phone,MessageCircle,ArrowRight} from 'lucide-react';
+import {slug} from '@/lib/data';
+export default function Header({c}) {
+ const {business,areas,logo,services}=c;
+ const groups=Array.from(new Set(services.map(s=>s.group))).map(name=>({name,items:services.filter(s=>s.group===name)}));
+ const [open,setOpen]=useState(false),[menu,setMenu]=useState(''); const ref=useRef(null);
+ const close=()=>{setMenu('');setOpen(false)};
+ useEffect(()=>{const dismiss=e=>{if(!ref.current?.contains(e.target))close()};const esc=e=>{if(e.key==='Escape')close()};document.addEventListener('pointerdown',dismiss);document.addEventListener('keydown',esc);return()=>{document.removeEventListener('pointerdown',dismiss);document.removeEventListener('keydown',esc)}},[]);
+ return <><header className="nav-v3" ref={ref}><div className="nav-inner shell">
+ <Link href="/" className="nav-brand" onClick={close} aria-label="Dhamu Interiors home"><img src={logo==='/logo.webp'?'/monogram.png':logo} alt=""/><span>DHAMU<small>INTERIORS</small></span></Link>
+ <nav aria-label="Main navigation" className={`nav-links ${open?'nav-open':''}`}><Link onClick={close} href="/">Home</Link>
+ <div className="nav-item"><button className="nav-dropdown-trigger" aria-expanded={menu==='services'} aria-controls="service-menu" onClick={()=>setMenu(menu==='services'?'':'services')}>Services<ChevronDown size={15} strokeWidth={1.7} className={menu==='services'?'turned':''}/></button>{menu==='services'&&<div id="service-menu" className="nav-flyout services-menu"><div className="flyout-head"><span>DESIGN FOR EVERY SPACE</span><Link href="/services" onClick={close}>All services <ArrowUpRight size={15}/></Link></div><div className="flyout-grid">{groups.map(g=><div key={g.name}><p>{g.name}</p>{g.items.map(s=><Link key={s.slug} href={`/services/${s.slug}`} onClick={close}>{s.name}</Link>)}</div>)}</div></div>}</div>
+ <Link href="/#packages" onClick={close}>Packages</Link><Link href="/projects" onClick={close}>Inspiration</Link><Link href="/#factory" onClick={close}>Our factory</Link><div className="nav-item"><button className="nav-dropdown-trigger" aria-expanded={menu==='more'} aria-controls="more-menu" onClick={()=>setMenu(menu==='more'?'':'more')}>More<ChevronDown size={15} strokeWidth={1.7} className={menu==='more'?'turned':''}/></button>{menu==='more'&&<div id="more-menu" className="nav-flyout more-menu"><Link href="/about" onClick={close}>About us</Link><Link href="/contact" onClick={close}>Contact</Link><Link href="/areas" onClick={close}>Service areas <ArrowUpRight size={14}/></Link><div className="more-areas">{areas.slice(0,8).map(a=><Link href={`/areas/${slug(a)}`} key={a} onClick={close}>{a}</Link>)}</div></div>}</div><Link href="/#consultation" className="nav-mobile-cta" onClick={close}>Plan my home <ArrowRight size={16}/></Link></nav>
+ <div className="nav-actions"><a className="nav-phone" href={`tel:${business.tel}`} aria-label="Call Dhamu Interiors"><Phone size={18} strokeWidth={1.6}/></a><Link className="btn nav-cta" href="/#consultation" onClick={close}>Plan my home <ArrowUpRight size={16}/></Link><button className="nav-toggle" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} onClick={()=>{setOpen(!open);setMenu('')}}>{open?<X size={25}/>:<Menu size={25}/>}</button></div></div></header><a className="whatsapp-float" href={`https://wa.me/${business.whatsapp}`} target="_blank" rel="noreferrer" aria-label="Chat with Dhamu Interiors on WhatsApp"><MessageCircle size={21}/><span>Let's talk</span></a></>;
+}

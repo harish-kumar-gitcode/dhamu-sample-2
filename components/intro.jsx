@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function Intro({ title, tag, copy }) { return <section className="page-intro"><div className="shell"><Link href="/" className="text-xs text-neutral-400">Home</Link><span className="text-neutral-500 text-xs"> / {tag}</span><p className="eyebrow !text-gold mt-8 mb-4">{tag}</p><h1>{title}</h1>{copy && <p className="mt-5 text-neutral-300 max-w-2xl leading-relaxed">{copy}</p>}</div></section>; }
